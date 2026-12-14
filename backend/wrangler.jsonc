@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pranava-ai",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // Public, non-secret settings only. GEMINI_API_KEY is a Worker secret:
+  //   npx wrangler secret put GEMINI_API_KEY
+  "vars": {
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    // Gemini 3+ thinking level. Set to "" for models that do not support it.
+    "GEMINI_THINKING_LEVEL": "MINIMAL",
+    // Comma-separated exact origins. Local origins belong in .dev.vars.
+    "ALLOWED_ORIGINS": "https://chanduripranav.github.io",
+    // Hard caps on Gemini calls per UTC day, across all locations.
+    "DAILY_REQUEST_LIMIT": "300",
+    "DAILY_CLIENT_LIMIT": "40"
+  },
+
+  // Deploys fail with a clear error if the secret has not been set.
+  "secrets": {
+    "required": ["GEMINI_API_KEY"]
+  },
+
+  // Burst protection: 8 messages per minute per client (approximate, per location).
+  "ratelimits": [
+    {
+      "name": "CHAT_RATE_LIMITER",
+      "namespace_id": "730201",
+      "simple": { "limit": 8, "period": 60 }
+    }
+  ],
+
+  // Strict daily budget, shared by every location.
+  "durable_objects": {
+    "bindings": [{ "name": "USAGE_GUARD", "class_name": "UsageGuard" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UsageGuard"] }],
+
+  // Message content is never logged. Only error codes are.
+  "observability": { "enabled": true }
+}

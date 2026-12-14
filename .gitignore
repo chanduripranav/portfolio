@@ -1,0 +1,37 @@
+# Dependencies and build output
+node_modules/
+.wrangler/
+dist/
+coverage/
+
+# Secrets: never commit real credentials
+.env
+.env.*
+**/.env
+**/.env.*
+.dev.vars
+.dev.vars.*
+**/.dev.vars
+**/.dev.vars.*
+secrets.json
+credentials.json
+service-account*.json
+*.pem
+*.key
+
+# Sanitized examples are allowed
+!.env.example
+!**/.env.example
+!.dev.vars.example
+!**/.dev.vars.example
+
+# Test artifacts
+test-results/
+playwright-report/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

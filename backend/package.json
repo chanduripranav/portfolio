@@ -1,0 +1,20 @@
+{
+  "name": "pranava-ai-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Worker that connects the PranavaAI portfolio chatbot to Google Gemini.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test tests/*.test.js",
+    "check": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

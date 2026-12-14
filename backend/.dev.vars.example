@@ -1,0 +1,8 @@
+# Copy this file to .dev.vars (git-ignored) for local development:
+#   cp .dev.vars.example .dev.vars
+# Then replace the placeholder in .dev.vars. Never put a real key in this file.
+
+GEMINI_API_KEY="replace-with-your-gemini-api-key"
+
+# Overrides the production value from wrangler.jsonc while running `npm run dev`.
+ALLOWED_ORIGINS="http://localhost:8080,http://127.0.0.1:8080"

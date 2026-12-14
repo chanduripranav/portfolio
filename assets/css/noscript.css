@@ -1,0 +1,19 @@
+/* Loaded only when JavaScript is off: show everything that scripts would reveal. */
+.loader,
+.custom-cursor,
+.pranava-ai-toggle,
+.pranava-ai-panel {
+  display: none;
+}
+
+body.is-loading {
+  overflow: auto;
+}
+
+main > section.section-reveal,
+.reveal,
+.reveal-left,
+.skill-badge {
+  opacity: 1;
+  transform: none;
+}
